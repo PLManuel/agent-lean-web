@@ -2,13 +2,15 @@
 interface Props {
   eyebrow: string;
   title: string;
+  /** h1 when it is the page title. */
+  level?: 'h1' | 'h2';
   /** true on ink backgrounds. */
   dark?: boolean;
   /** Centered over a full-width grid; leave off beside a second column. */
   center?: boolean;
   class?: string;
 }
-const { eyebrow, title, dark = false, center = false, class: className } = Astro.props;
+const { eyebrow, title, level: Heading = 'h2', dark = false, center = false, class: className } = Astro.props;
 ---
 
 <header class:list={['reveal max-w-3xl', center && 'mx-auto text-center', className]}>
@@ -17,5 +19,5 @@ const { eyebrow, title, dark = false, center = false, class: className } = Astro
     <span class="bar-rise inline-block h-3.5 w-1.5 -skew-x-[26.57deg] bg-blue" aria-hidden="true"></span>
     {eyebrow}
   </p>
-  <h2>{title}</h2>
+  <Heading class:list={[Heading === 'h1' && 'text-h2 md:text-5xl']}>{title}</Heading>
 </header>

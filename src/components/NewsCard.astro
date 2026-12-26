@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../news';
+
+interface Props {
+  post: CollectionEntry<'news'>;
+}
+const { id, data } = Astro.props.post;
+---
+
+<article class="group relative">
+  {
+    data.cover ? (
+      <Image
+        src={data.cover}
+        alt={data.coverAlt}
+        widths={[360, 720]}
+        sizes="(min-width: 768px) 22rem, 100vw"
+        class="aspect-4/5 w-full object-cover"
+      />
+    ) : (
+      <div class="flex aspect-4/5 items-end overflow-hidden bg-ink p-6" aria-hidden="true">
+        {/* No artwork yet: the logo bars stand in. */}
+        <span class="flex h-1/2 items-end gap-4 pl-10">
+          <span class="h-1/4 w-6 origin-bottom -skew-x-[26.57deg] bg-blue" />
+          <span class="h-1/2 w-6 origin-bottom -skew-x-[26.57deg] bg-paper" />
+          <span class="h-3/4 w-6 origin-bottom -skew-x-[26.57deg] bg-paper" />
+        </span>
+      </div>
+    )
+  }
+  <p class="mt-5 text-[0.9375rem] text-slate"><time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time></p>
+  <h3 class="mt-2 text-xl">
+    <a href={`/novedades/${id}/`} class="decoration-blue decoration-2 underline-offset-4 after:absolute after:inset-0 group-hover:underline">{data.title}</a>
+  </h3>
+  <p class="mt-2 text-slate">{data.summary}</p>
+</article>

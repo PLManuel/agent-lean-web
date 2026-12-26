@@ -1,0 +1,30 @@
+---
+import SectionHeader from './SectionHeader.astro';
+import NewsCard from './NewsCard.astro';
+import { getPosts } from '../news';
+
+// Hidden until the first post is published.
+const posts = (await getPosts()).slice(0, 3);
+---
+
+{
+  posts.length > 0 && (
+    <section id="novedades" class="border-b border-line py-section">
+      <div class="wrapper">
+        <SectionHeader center eyebrow="Novedades" title="Agentes de IA, explicados sin rodeos." />
+        <ul class="mt-10 flex flex-wrap justify-center gap-10 md:mt-14 md:gap-8">
+          {posts.map((post) => (
+            <li class="reveal w-full max-w-sm md:w-[calc((100%-4rem)/3)]">
+              <NewsCard post={post} />
+            </li>
+          ))}
+        </ul>
+        <p class="mt-12 text-center">
+          <a href="/novedades/" class="font-heading font-medium underline decoration-1 underline-offset-[0.35em] hover:decoration-2">
+            Ver todas las novedades
+          </a>
+        </p>
+      </div>
+    </section>
+  )
+}

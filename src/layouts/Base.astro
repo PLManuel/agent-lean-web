@@ -9,12 +9,19 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  ogTitle?: string;
+  ogDescription?: string;
 }
+
+const DESCRIPTION =
+  'Ordenamos tu operación, automatizamos lo repetitivo con IA y entrenamos a tu equipo para sostenerlo. Lima, Perú.';
 
 // Metadata from docs/brief/contenido/head.html.
 const {
   title = 'Agent Lean Consulting · Procesos, automatización e IA para empresas',
-  description = 'Ordenamos tu operación, automatizamos lo repetitivo con IA y entrenamos a tu equipo para sostenerlo. Lima, Perú.',
+  description = DESCRIPTION,
+  ogTitle = 'Agent Lean Consulting',
+  ogDescription = 'Que tu empresa avance sin que todo pase por ti.',
 } = Astro.props;
 
 // Without `site` there is no absolute URL: canonical and og:image/og:url are skipped.
@@ -26,8 +33,8 @@ const organization = {
   '@type': 'ProfessionalService',
   name: 'Agent Lean Consulting',
   alternateName: 'ALC',
-  description,
-  url: canonical,
+  description: DESCRIPTION,
+  url: Astro.site?.href,
   image: ogImage,
   telephone: WHATSAPP_DISPLAY,
   address: { '@type': 'PostalAddress', addressLocality: 'Lima', addressCountry: 'PE' },
@@ -52,9 +59,9 @@ const organization = {
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_PE" />
-    <meta property="og:title" content="Agent Lean Consulting" />
+    <meta property="og:title" content={ogTitle} />
     <meta property="og:site_name" content="Agent Lean Consulting" />
-    <meta property="og:description" content="Que tu empresa avance sin que todo pase por ti." />
+    <meta property="og:description" content={ogDescription} />
     {canonical && <meta property="og:url" content={canonical} />}
     {ogImage && <meta property="og:image" content={ogImage} />}
     {ogImage && <meta property="og:image:width" content="1200" />}

@@ -1,16 +1,37 @@
 ---
 import WhatsAppButton from './WhatsAppButton.astro';
 import { WHATSAPP_DISPLAY } from '../config';
+
+const steps = [
+  { title: 'Nos escribes.', text: 'Cuéntanos en un mensaje qué te está frenando.' },
+  { title: 'Conversamos gratis.', text: 'Coordinamos una llamada para entender tu operación.' },
+  { title: 'Recibes una propuesta.', text: 'Con alcance, plazo y precio. Tú decides si avanzamos.' },
+];
 ---
 
-{/* Block 10 (brief §5.10). */}
+{/* Block 10 (brief §5.10), plus what happens after the message. */}
 <section id="contacto" class="bg-blue py-section text-paper selection:bg-ink">
-  <div class="reveal wrapper">
-    <h2 class="max-w-[20ch] font-display text-h1 leading-none font-bold">Cuéntanos qué no puede avanzar sin ti.</h2>
-    <p class="mt-4 text-lg md:mt-6 md:text-xl">Conversemos y vemos por dónde empezar.</p>
-    <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 md:mt-10">
-      <WhatsAppButton source="closing" variant="light" primary>Escríbenos por WhatsApp</WhatsAppButton>
-      <p class="font-heading">{WHATSAPP_DISPLAY}</p>
+  <div class="wrapper grid gap-12 md:grid-cols-2 md:gap-16">
+    <div class="reveal">
+      <h2 class="max-w-[20ch] font-display text-h1 leading-none font-bold">Cuéntanos qué no puede avanzar sin ti.</h2>
+      <p class="mt-4 text-lg md:mt-6 md:text-xl">Conversemos y vemos por dónde empezar.</p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 md:mt-10">
+        <WhatsAppButton source="closing" variant="light" primary>Escríbenos por WhatsApp</WhatsAppButton>
+        <p class="font-heading">{WHATSAPP_DISPLAY}</p>
+      </div>
     </div>
+    <ol class="reveal border-t border-paper/40">
+      {
+        steps.map((step, i) => (
+          <li class="flex gap-5 border-b border-paper/40 py-5">
+            <span class="font-display text-4xl leading-none font-bold" aria-hidden="true">{i + 1}</span>
+            <div>
+              <h3 class="text-xl">{step.title}</h3>
+              <p class="mt-1">{step.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
   </div>
 </section>

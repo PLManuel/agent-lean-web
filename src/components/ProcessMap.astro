@@ -1,0 +1,136 @@
+---
+import SectionHeader from './SectionHeader.astro';
+
+// Signature piece: the same request in three stages. Native radios drive it (works without JS and with
+// the keyboard); the script only plays the stages once when the map comes into view.
+const stages = [
+  { name: 'Hoy', text: 'Cada paso espera tu visto bueno. Si no estás, el pedido se detiene.' },
+  { name: 'Ordenado', text: 'Reglas y responsables claros. Tú ves el avance, no lo frenas.' },
+  { name: 'Con agentes de IA', text: 'Los agentes hacen lo repetitivo. Una persona revisa y decide.' },
+];
+
+// x, y: tangled position (stage 1). In stages 2 and 3 the steps line up in a column.
+const steps = [
+  { label: 'Llega el pedido', x: 40, y: 60, ordered: 'WhatsApp o correo', automated: 'WhatsApp o correo', agent: false },
+  { label: 'Se registra', x: 262, y: 48, ordered: 'Ventas', automated: 'Agente de IA', agent: true },
+  { label: 'Se cotiza', x: 28, y: 300, ordered: 'Ventas', automated: 'Agente de IA', agent: true },
+  { label: 'Se aprueba', x: 282, y: 285, ordered: 'Administración', automated: 'Una persona decide', agent: false },
+  { label: 'Se responde', x: 130, y: 400, ordered: 'Ventas', automated: 'Agente de IA', agent: true },
+];
+const columnY = (i: number) => 40 + i * 90;
+---
+
+<section id="proceso" class="bg-ink py-section text-paper">
+  <div class="wrapper">
+    <SectionHeader dark center eyebrow="Procesos, personas y agentes" title="El mismo pedido, sin que todo pase por ti." />
+    <div class="process-map mt-10 grid items-center gap-10 md:mt-14 md:grid-cols-2 md:gap-16" data-process-map>
+      <fieldset class="order-2">
+        <legend class="sr-only">Elige una etapa del proceso</legend>
+        {
+          stages.map((stage, i) => (
+            <label class="group relative block cursor-pointer border-t border-on-dark/30 py-4 last:border-b md:py-5 has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-blue">
+              <input type="radio" name="stage" value={i + 1} checked={i === 0} class="sr-only" />
+              <span class="flex items-center gap-4 font-heading text-xl font-semibold text-on-dark transition-colors group-hover:text-paper group-has-checked:text-paper md:text-2xl">
+                <span class="h-6 w-2.5 -skew-x-[26.57deg] bg-on-dark/30 transition-colors group-has-checked:bg-blue" aria-hidden="true" />
+                {stage.name}
+              </span>
+              <span class="mt-2 hidden pl-6.5 text-on-dark group-has-checked:block group-has-checked:text-paper md:block">{stage.text}</span>
+            </label>
+          ))
+        }
+      </fieldset>
+
+      <figure class="order-1">
+        <svg viewBox="0 0 400 440" class="mx-auto block w-full max-w-md" aria-hidden="true">
+          <g class="tangled">
+            {steps.map((s) => <path d={`M${s.x} ${s.y} L200 185`} class="spoke" />)}
+          </g>
+          <g class="lined">
+            <path d="M40 40 V400" stroke="var(--color-on-dark)" stroke-width="1.5"></path>
+            <path d="M238 40 H252 V400 H238 M252 220 H292" class="watch"></path>
+            <circle cx="40" cy="40" r="5" class="pulse"></circle>
+          </g>
+          {
+            steps.map((s, i) => (
+              <g class:list={['step', s.agent && 'agent']} style={`--x:${s.x}px;--y:${s.y}px;--cy:${columnY(i)}px;transition-delay:${i * 60}ms`}>
+                <circle r="11" class="dot" />
+                {s.agent && <path d="M-13 11 L1 11 L13 -11 L-1 -11 Z" class="bot" />}
+                <text x="24" y="1" class="label">{s.label}</text>
+                <text x="24" y="19" class="who ordered">{s.ordered}</text>
+                <text x="24" y="19" class="who automated">{s.automated}</text>
+              </g>
+            ))
+          }
+          <g class="owner">
+            <circle r="38" class="ring"></circle>
+            <circle r="38" fill="var(--color-paper)"></circle>
+            <text y="8" text-anchor="middle" class="owner-label">Tú</text>
+          </g>
+        </svg>
+        <figcaption class="mt-4 text-center text-[0.9375rem] text-on-dark">Ejemplo ilustrativo: un pedido de cotización.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .label { fill: var(--color-paper); font: 600 16px var(--font-heading); }
+  .who { fill: var(--color-on-dark); font: 400 14px var(--font-heading); }
+  .owner-label { fill: var(--color-ink); font: 700 24px var(--font-display); }
+  .step, .owner { transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .step { transform: translate(var(--x), var(--y)); }
+  .owner { transform: translate(200px, 185px); }
+  .dot { fill: var(--color-ink); stroke: var(--color-paper); stroke-width: 2; }
+  .bot { fill: var(--color-blue); }
+  .tangled, .lined, .who, .bot, .dot, .ring { transition: opacity 0.5s; }
+  .lined, .who, .bot { opacity: 0; }
+  .spoke {
+    stroke: var(--color-on-dark);
+    stroke-width: 1.5;
+    stroke-dasharray: 5 6;
+    animation: flow 1.2s linear infinite;
+  }
+  .watch { fill: none; stroke: var(--color-on-dark); stroke-width: 1; stroke-dasharray: 3 5; }
+  .ring { fill: none; stroke: var(--color-paper); stroke-width: 1.5; animation: ping 2s ease-out infinite; }
+  .pulse { fill: var(--color-paper); animation: travel 5s linear infinite; }
+
+  /* Stages 2 and 3: steps line up and the owner moves aside. */
+  .process-map:not(:has([value='1']:checked)) {
+    & .step { transform: translate(40px, var(--cy)); }
+    & .owner { transform: translate(332px, 220px); }
+    & .tangled, & .ring { opacity: 0; }
+    & .lined { opacity: 1; }
+  }
+  .process-map:has([value='2']:checked) .ordered { opacity: 1; }
+  .process-map:has([value='3']:checked) {
+    & .automated, & .bot { opacity: 1; }
+    & .agent .dot { opacity: 0; }
+    & .pulse { animation-duration: 2s; }
+  }
+
+  @keyframes flow { to { stroke-dashoffset: -11; } }
+  @keyframes ping { from { transform: scale(1); opacity: 0.8; } to { transform: scale(1.7); opacity: 0; } }
+  @keyframes travel { to { transform: translateY(360px); } }
+</style>
+
+<script>
+  // Play the stages once when the map is on screen; any user choice stops it.
+  const map = document.querySelector<HTMLElement>('[data-process-map]');
+  if (map && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const radios = [...map.querySelectorAll<HTMLInputElement>('input[type="radio"]')];
+    let touched = false;
+    map.addEventListener('change', () => (touched = true));
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        observer.disconnect();
+        radios.slice(1).forEach((radio, i) => {
+          // Setting `checked` from code fires no change event, so it does not count as a user choice.
+          setTimeout(() => { if (!touched) radio.checked = true; }, (i + 1) * 3500);
+        });
+      },
+      { threshold: 0.5 },
+    );
+    observer.observe(map.querySelector('svg')!);
+  }
+</script>

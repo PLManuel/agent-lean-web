@@ -2,11 +2,16 @@
 import Logo from '../assets/alc-logo.svg';
 import WhatsAppButton from './WhatsAppButton.astro';
 import { NAV } from '../config';
+import { getPosts } from '../news';
+
+const hasNews = (await getPosts()).length > 0;
+// From lg only: at md there is no room for a fifth link.
+const nav = [...NAV.map((item) => ({ ...item, wide: false })), ...(hasNews ? [{ href: '/novedades/', label: 'Novedades', wide: true }] : [])];
 ---
 
 <header class="header-scrolled sticky top-0 z-10 bg-paper">
   <div class="wrapper flex min-h-16 items-center gap-6 md:min-h-18">
-    <a href="#inicio" class="mr-auto block" aria-label="Agent Lean Consulting, ir al inicio">
+    <a href="/#inicio" class="mr-auto block" aria-label="Agent Lean Consulting, ir al inicio">
       {/* Full logo minimum width: 120px (brief §6). */}
       <Logo width={182} height={38} class="h-auto w-[clamp(140px,40vw,182px)]" aria-hidden="true" />
     </a>
@@ -14,8 +19,8 @@ import { NAV } from '../config';
     <nav aria-label="Principal" class="hidden md:block">
       <ul class="flex gap-8">
         {
-          NAV.map((item) => (
-            <li>
+          nav.map((item) => (
+            <li class:list={[item.wide && 'max-lg:hidden']}>
               <a
                 href={item.href}
                 class="bg-[linear-gradient(var(--color-blue),var(--color-blue))] bg-size-[0%_1px] bg-position-[0_100%] bg-no-repeat pb-1 font-heading text-[0.9375rem] font-medium no-underline transition-[background-size] duration-300 hover:bg-size-[100%_1px]"
