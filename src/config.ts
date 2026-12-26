@@ -1,5 +1,6 @@
 // Site data from the brief (section 1). Single source for the number and the link used by every button.
 export const WHATSAPP_DISPLAY = '+51 944 023 774';
+export const EMAIL = 'contacto@agent-lean.com';
 export const WHATSAPP_URL =
   'https://wa.me/51944023774?text=Hola%2C%20quiero%20agendar%20un%20diagn%C3%B3stico%20para%20mi%20empresa.';
 

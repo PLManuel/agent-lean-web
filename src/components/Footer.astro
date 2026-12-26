@@ -1,8 +1,8 @@
 ---
 import Logo from '../assets/alc-logo.svg';
-import { WHATSAPP_DISPLAY, WHATSAPP_URL } from '../config';
+import { EMAIL, WHATSAPP_DISPLAY, WHATSAPP_URL } from '../config';
 
-// PENDING: email, legal name and RUC (brief §5.11). Add them here once they exist.
+// PENDING: legal name and RUC (brief §5.11). Add them here once they exist.
 ---
 
 {/* Mobile: extra bottom padding so the floating button never covers the footer info. */}
@@ -21,6 +21,9 @@ import { WHATSAPP_DISPLAY, WHATSAPP_URL } from '../config';
           data-umami-event="clic_whatsapp"
           data-umami-event-source="footer">{WHATSAPP_DISPLAY}</a
         >
+      </li>
+      <li>
+        <a href={`mailto:${EMAIL}`} class="text-paper underline" data-umami-event="clic_correo">{EMAIL}</a>
       </li>
       <li>© 2026 Agent Lean Consulting (ALC)</li>
     </ul>

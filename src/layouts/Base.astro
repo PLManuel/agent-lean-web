@@ -3,7 +3,7 @@ import { Font } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppFloat from '../components/WhatsAppFloat.astro';
-import { UMAMI_ID, WHATSAPP_DISPLAY } from '../config';
+import { EMAIL, UMAMI_ID, WHATSAPP_DISPLAY } from '../config';
 import '../styles/global.css';
 
 interface Props {
@@ -37,6 +37,7 @@ const organization = {
   url: Astro.site?.href,
   image: ogImage,
   telephone: WHATSAPP_DISPLAY,
+  email: EMAIL,
   address: { '@type': 'PostalAddress', addressLocality: 'Lima', addressCountry: 'PE' },
 };
 ---
