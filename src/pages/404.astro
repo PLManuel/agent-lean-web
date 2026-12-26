@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+{/* Served with status 404 through `not_found_handling` in wrangler.jsonc. */}
+<Base title="Página no encontrada · Agent Lean Consulting">
+  <section class="bg-ink py-section text-paper">
+    <div class="wrapper">
+      <p class="eyebrow text-on-dark">Error 404</p>
+      <h1 class="mt-6 max-w-[16ch]">Este paso no está en el proceso.</h1>
+      <p class="mt-6 max-w-xl text-lg text-on-dark md:text-xl">La página que buscas no existe o cambió de dirección.</p>
+      <a
+        href="/"
+        class="mt-8 inline-flex min-h-12 items-center bg-blue px-6 py-3 font-heading font-semibold text-paper transition-colors hover:bg-blue-hover md:mt-10"
+      >
+        Volver al inicio
+      </a>
+    </div>
+  </section>
+</Base>
