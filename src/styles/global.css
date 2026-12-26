@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 
 /*
- * Brand tokens from guia-estilo.html (navy + one electric blue + white). They replace the brief's §6 palette.
+ * Brand tokens from docs/guia-estilo.html (navy + one electric blue + white). They replace the brief's §6 palette.
  * Default palette and fonts are cleared so only brand values exist (bg-ink, text-slate, font-heading…).
  * `static` keeps the variables in the output so they can also be used from plain CSS.
  */
