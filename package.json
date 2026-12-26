@@ -1,5 +1,8 @@
 {
   "name": "agent-lean-web",
+  "private": true,
+  "description": "Sitio web de Agent Lean Consulting",
+  "homepage": "https://agent-lean.com",
   "type": "module",
   "version": "0.0.1",
   "engines": {
