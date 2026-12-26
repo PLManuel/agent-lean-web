@@ -41,7 +41,7 @@ const organization = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <!-- Header white, so the mobile browser bar blends with the sticky header. -->
+    {/* Header white, so the mobile browser bar blends with the sticky header. */}
     <meta name="theme-color" content="#ffffff" />
     {canonical && <link rel="canonical" href={canonical} />}
 
@@ -61,11 +61,11 @@ const organization = {
     {ogImage && <meta property="og:image:height" content="630" />}
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Both fonts appear in the hero: preload them or it resizes when they arrive (CLS). -->
+    {/* Both fonts appear in the hero: preload them or it resizes when they arrive (CLS). */}
     <Font cssVariable="--font-source-serif" preload />
     <Font cssVariable="--font-inter" preload />
 
-    <!-- Ties the new name, its acronym and the domain together for search engines. -->
+    {/* Ties the new name, its acronym and the domain together for search engines. */}
     <script is:inline type="application/ld+json" set:html={JSON.stringify(organization)} />
 
     {UMAMI_ID && <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id={UMAMI_ID}></script>}

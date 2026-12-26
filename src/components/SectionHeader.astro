@@ -13,7 +13,7 @@ const { eyebrow, title, dark = false, center = false, class: className } = Astro
 
 <header class:list={['reveal max-w-3xl', center && 'mx-auto text-center', className]}>
   <p class:list={['eyebrow mb-4 flex items-center gap-3', center && 'justify-center', dark ? 'text-on-dark' : 'text-slate']}>
-    <!-- Slanted bar from the logo: the only graphic motif (brief §6). Blue as a shape, not text. -->
+    {/* Slanted bar from the logo: the only graphic motif (brief §6). Blue as a shape, not text. */}
     <span class="bar-rise inline-block h-3.5 w-1.5 -skew-x-[26.57deg] bg-blue" aria-hidden="true"></span>
     {eyebrow}
   </p>

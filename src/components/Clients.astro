@@ -22,7 +22,7 @@ const copies = marquee ? [false, true] : [false];
   <div class="wrapper">
     <SectionHeader center eyebrow="Clientes" title="Empresas que ya trabajan con nosotros." />
   </div>
-  <!-- Strip clipped to page width (72rem): from MARQUEE_FROM clients one copy is wider, so the loop has no gap. -->
+  {/* Strip clipped to page width (72rem): from MARQUEE_FROM clients one copy is wider, so the loop has no gap. */}
   <div class:list={['wrapper mt-10 md:mt-14', marquee && 'group overflow-hidden']}>
     <div class:list={[marquee && 'flex w-max motion-safe:animate-marquee group-hover:[animation-play-state:paused]']}>
       {

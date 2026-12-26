@@ -5,7 +5,7 @@ import AutomatePillar from './pillars/AutomatePillar.astro';
 import AdoptPillar from './pillars/AdoptPillar.astro';
 ---
 
-<!-- Block 4 (brief §5.4). Top border separates it from block 3, which shares the paper background. -->
+{/* Block 4 (brief §5.4). Top border separates it from block 3, which shares the paper background. */}
 <section id="servicios" class="border-t border-line py-section">
   <div class="wrapper">
     <SectionHeader
@@ -13,6 +13,10 @@ import AdoptPillar from './pillars/AdoptPillar.astro';
       eyebrow="Qué hacemos"
       title="Primero ordenamos. Luego automatizamos. Y lo sostiene tu equipo."
     />
+    {/* Explains the brand name. */}
+    <p class="reveal mx-auto mt-4 max-w-3xl text-center text-lg text-balance text-slate md:text-xl">
+      Por eso nos llamamos Agent Lean: Lean para ordenar, agentes de IA para avanzar.
+    </p>
     <div class="mt-10 grid gap-12 md:mt-14 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-0">
       <OrganizePillar />
       <AutomatePillar />
