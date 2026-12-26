@@ -1,0 +1,111 @@
+---
+import SectionHeader from './SectionHeader.astro';
+import WhatsAppButton from './WhatsAppButton.astro';
+
+// "Yes" always means the company depends on its owner. `topic` is the line sent in the WhatsApp message.
+const questions = [
+  { text: '¿Las compras o cotizaciones esperan tu aprobación?', topic: 'Las aprobaciones esperan por mí' },
+  { text: 'Si te vas una semana, ¿algo importante se detiene?', topic: 'Si no estoy, algo importante se detiene' },
+  { text: '¿Tu equipo copia datos de un sistema o Excel a otro?', topic: 'Copiamos datos de un lado a otro' },
+  { text: '¿Te enteras de los problemas cuando ya pasaron?', topic: 'Me entero tarde de los problemas' },
+  { text: '¿Cada persona hace la misma tarea a su manera?', topic: 'Cada persona trabaja a su manera' },
+];
+// First level whose `max` is not below the number of "yes" answers.
+const levels = [
+  { max: 1, title: 'Tu empresa avanza sin ti.', text: 'Tienes una buena base. El siguiente paso puede ser automatizar lo repetitivo.' },
+  { max: 3, title: 'Varias cosas todavía pasan por ti.', text: 'Conviene ordenar primero lo que respondiste con «sí». Después se automatiza.' },
+  { max: 5, title: 'Tu empresa depende mucho de ti.', text: 'Hay bastante por ordenar, y se puede hacer por partes. Empieza por lo que más te frena.' },
+];
+---
+
+<section id="autoevaluacion" class="bg-light-gray py-section">
+  <form class="wrapper grid gap-x-16 gap-y-10 md:grid-cols-2 md:grid-rows-[auto_1fr]" data-self-check data-levels={JSON.stringify(levels)} autocomplete="off">
+    <SectionHeader eyebrow="Autoevaluación" title="¿Cuánto depende tu empresa de ti?" />
+    <ol class="border-t border-line md:row-span-2">
+      {
+        questions.map((question, i) => (
+          <li class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-line py-5" role="radiogroup" aria-labelledby={`check-${i}`}>
+            <p id={`check-${i}`} class="min-w-52 flex-1 font-heading font-medium">{question.text}</p>
+            <div class="flex gap-2">
+              {['Sí', 'No'].map((answer) => (
+                <label class="grid min-h-11 min-w-14 cursor-pointer place-items-center border border-slate bg-paper font-heading font-semibold transition-colors hover:border-ink has-checked:border-ink has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-blue">
+                  <input type="radio" name={`check-${i}`} value={answer} data-topic={answer === 'Sí' ? question.topic : undefined} class="sr-only" />
+                  {answer}
+                </label>
+              ))}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    <div>
+      {/* One bar per "yes", rising like the logo. */}
+      <div class="flex h-28 items-end gap-4 border-b-4 border-ink pb-2 pl-1" aria-hidden="true">
+        {questions.map((_, i) => (
+          <span
+            data-bar
+            class="w-5 origin-bottom -skew-x-[26.57deg] bg-line transition-colors duration-500 data-on:bg-blue"
+            style={`height: ${(i + 1) * 20}%`}
+          />
+        ))}
+      </div>
+      <div class="mt-6 md:min-h-60">
+        <div aria-live="polite">
+          <p class="font-heading text-xl font-semibold md:text-2xl" data-title>Responde las 5 preguntas.</p>
+          <p class="mt-2 text-slate" data-text>Verás el resultado al instante.</p>
+        </div>
+        <div class="mt-6" data-cta hidden>
+          <WhatsAppButton source="self_check" primary>Conversemos gratis sobre tu resultado</WhatsAppButton>
+        </div>
+        <p class="mt-4 text-[0.9375rem] text-slate">
+          Es orientativa y no guardamos tus respuestas. Si nos escribes, el mensaje las incluye y puedes editarlo antes de enviarlo.
+        </p>
+      </div>
+    </div>
+  </form>
+</section>
+
+<script>
+  import { WHATSAPP_URL } from '../config';
+
+  interface Level {
+    max: number;
+    title: string;
+    text: string;
+  }
+  const form = document.querySelector<HTMLFormElement>('[data-self-check]');
+  if (form) {
+    const levels: Level[] = JSON.parse(form.dataset.levels!);
+    const bars = form.querySelectorAll('[data-bar]');
+    const cta = form.querySelector<HTMLElement>('[data-cta]')!;
+    let completed = false;
+
+    form.addEventListener('submit', (event) => event.preventDefault());
+    form.addEventListener('change', () => {
+      const answers = [...form.querySelectorAll<HTMLInputElement>('input:checked')];
+      const topics = answers.flatMap((input) => input.dataset.topic ?? []);
+      bars.forEach((bar, i) => bar.toggleAttribute('data-on', i < topics.length));
+
+      const missing = bars.length - answers.length;
+      if (missing > 0) {
+        form.querySelector('[data-title]')!.textContent = missing === 1 ? 'Te falta 1 pregunta.' : `Te faltan ${missing} preguntas.`;
+        return;
+      }
+      const level = levels.find(({ max }) => topics.length <= max)!;
+      form.querySelector('[data-title]')!.textContent = level.title;
+      form.querySelector('[data-text]')!.textContent = `Respondiste «sí» a ${topics.length} de ${bars.length}. ${level.text}`;
+
+      const message = [
+        `Hola, hice la autoevaluación de su web y respondí «sí» a ${topics.length} de ${bars.length}.`,
+        ...topics.map((topic) => `- ${topic}`),
+        'Quiero conversar sobre mi empresa.',
+      ].join('\n');
+      cta.querySelector('a')!.href = `${WHATSAPP_URL.split('?')[0]}?text=${encodeURIComponent(message)}`;
+      cta.hidden = false;
+
+      // Only that it was completed: the page promises not to keep the answers.
+      if (!completed) window.umami?.track('completar_autoevaluacion');
+      completed = true;
+    });
+  }
+</script>
