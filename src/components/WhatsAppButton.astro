@@ -4,19 +4,19 @@ import { WHATSAPP_URL } from '../config';
 interface Props {
   /** Section the click comes from; sent with the clic_whatsapp event. */
   source: string;
-  /** dark: on paper backgrounds. light: on ink backgrounds. */
-  variant?: 'dark' | 'light';
+  /** blue: on paper and ink backgrounds. light: on the blue background. */
+  variant?: 'blue' | 'light';
   size?: 'sm' | 'md';
   /** Primary CTA: the floating button hides while this one is on screen. */
   primary?: boolean;
   class?: string;
 }
 
-const { source, variant = 'dark', size = 'md', primary = false, class: className } = Astro.props;
+const { source, variant = 'blue', size = 'md', primary = false, class: className } = Astro.props;
 
 const variants = {
-  dark: 'bg-ink text-paper hover:bg-ink-hover',
-  light: 'bg-paper text-ink hover:bg-light-gray',
+  blue: 'bg-blue text-paper hover:bg-blue-hover',
+  light: 'bg-paper text-ink hover:bg-light-gray focus-visible:outline-paper',
 };
 const sizes = {
   sm: 'min-h-11 px-4.5 text-[0.9375rem]',
@@ -29,7 +29,7 @@ const sizes = {
   target="_blank"
   rel="noopener"
   class:list={[
-    'inline-flex items-center justify-center rounded-xs font-heading font-semibold no-underline transition-colors',
+    'inline-flex items-center justify-center font-heading font-semibold no-underline transition-colors',
     variants[variant],
     sizes[size],
     className,

@@ -3,7 +3,7 @@ import { Font } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppFloat from '../components/WhatsAppFloat.astro';
-import { UMAMI_ID } from '../config';
+import { UMAMI_ID, WHATSAPP_DISPLAY } from '../config';
 import '../styles/global.css';
 
 interface Props {
@@ -13,13 +13,25 @@ interface Props {
 
 // Metadata from docs/brief/contenido/head.html.
 const {
-  title = 'Aquila Consulting · Procesos, automatización e IA para empresas',
+  title = 'Agent Lean Consulting · Procesos, automatización e IA para empresas',
   description = 'Ordenamos tu operación, automatizamos lo repetitivo con IA y entrenamos a tu equipo para sostenerlo. Lima, Perú.',
 } = Astro.props;
 
 // Without `site` there is no absolute URL: canonical and og:image/og:url are skipped.
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const ogImage = Astro.site ? new URL('/og-1200x630.png', Astro.site).href : undefined;
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Agent Lean Consulting',
+  alternateName: 'ALC',
+  description,
+  url: canonical,
+  image: ogImage,
+  telephone: WHATSAPP_DISPLAY,
+  address: { '@type': 'PostalAddress', addressLocality: 'Lima', addressCountry: 'PE' },
+};
 ---
 
 <!doctype html>
@@ -29,8 +41,8 @@ const ogImage = Astro.site ? new URL('/og-1200x630.png', Astro.site).href : unde
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <!-- Paper, so the mobile browser bar blends with the sticky header. -->
-    <meta name="theme-color" content="#faf9f6" />
+    <!-- Header white, so the mobile browser bar blends with the sticky header. -->
+    <meta name="theme-color" content="#ffffff" />
     {canonical && <link rel="canonical" href={canonical} />}
 
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -40,7 +52,8 @@ const ogImage = Astro.site ? new URL('/og-1200x630.png', Astro.site).href : unde
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_PE" />
-    <meta property="og:title" content="Aquila Consulting" />
+    <meta property="og:title" content="Agent Lean Consulting" />
+    <meta property="og:site_name" content="Agent Lean Consulting" />
     <meta property="og:description" content="Que tu empresa avance sin que todo pase por ti." />
     {canonical && <meta property="og:url" content={canonical} />}
     {ogImage && <meta property="og:image" content={ogImage} />}
@@ -48,10 +61,12 @@ const ogImage = Astro.site ? new URL('/og-1200x630.png', Astro.site).href : unde
     {ogImage && <meta property="og:image:height" content="630" />}
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- All three Montserrat weights appear in the hero (h1 700, eyebrow/button 600, link 500):
-         preloading only 700 made the hero resize when 500/600 arrived (Lighthouse CLS 0.23). -->
-    <Font cssVariable="--font-montserrat" preload />
-    <Font cssVariable="--font-questrial" preload />
+    <!-- Both fonts appear in the hero: preload them or it resizes when they arrive (CLS). -->
+    <Font cssVariable="--font-source-serif" preload />
+    <Font cssVariable="--font-inter" preload />
+
+    <!-- Ties the new name, its acronym and the domain together for search engines. -->
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(organization)} />
 
     {UMAMI_ID && <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id={UMAMI_ID}></script>}
   </head>

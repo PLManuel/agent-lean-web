@@ -1,14 +1,14 @@
 ---
-import Logo from '../assets/aquila-primary.svg';
+import Logo from '../assets/alc-logo.svg';
 import WhatsAppButton from './WhatsAppButton.astro';
 import { NAV } from '../config';
 ---
 
 <header class="header-scrolled sticky top-0 z-10 bg-paper">
   <div class="wrapper flex min-h-16 items-center gap-6 md:min-h-18">
-    <a href="#inicio" class="mr-auto block" aria-label="Aquila Consulting, ir al inicio">
+    <a href="#inicio" class="mr-auto block" aria-label="Agent Lean Consulting, ir al inicio">
       <!-- Full logo minimum width: 120px (brief §6). -->
-      <Logo width={152} height={38} class="h-auto w-[clamp(120px,34vw,152px)]" aria-hidden="true" />
+      <Logo width={182} height={38} class="h-auto w-[clamp(140px,40vw,182px)]" aria-hidden="true" />
     </a>
     <!-- Mobile: logo + CTA only (docs/DECISIONES.md). -->
     <nav aria-label="Principal" class="hidden md:block">
@@ -18,7 +18,7 @@ import { NAV } from '../config';
             <li>
               <a
                 href={item.href}
-                class="bg-[linear-gradient(var(--color-bronze),var(--color-bronze))] bg-size-[0%_1px] bg-position-[0_100%] bg-no-repeat pb-1 font-heading text-[0.9375rem] font-medium no-underline transition-[background-size] duration-300 hover:bg-size-[100%_1px]"
+                class="bg-[linear-gradient(var(--color-blue),var(--color-blue))] bg-size-[0%_1px] bg-position-[0_100%] bg-no-repeat pb-1 font-heading text-[0.9375rem] font-medium no-underline transition-[background-size] duration-300 hover:bg-size-[100%_1px]"
               >
                 {item.label}
               </a>
@@ -29,5 +29,5 @@ import { NAV } from '../config';
     </nav>
     <WhatsAppButton source="header" size="sm">Conversemos</WhatsAppButton>
   </div>
-  <div class="reading-progress absolute inset-x-0 -bottom-px h-0.5 bg-bronze" aria-hidden="true"></div>
+  <div class="reading-progress absolute inset-x-0 -bottom-px h-0.5 bg-blue" aria-hidden="true"></div>
 </header>

@@ -1,13 +1,13 @@
 ---
-// Inverted isotype (src/assets/aquila-mark-inverted.svg) written inline so each bar can be animated.
-// Bars rise in order, bronze first, ~0.8s total, once. No motion with prefers-reduced-motion.
+// Inverted isotype (same bars as src/assets/alc-logo.svg) written inline so each bar can be animated.
+// Bars rise in order, blue first, ~0.8s total, once. No motion with prefers-reduced-motion.
 interface Props {
   class?: string;
 }
 const { class: className } = Astro.props;
 
 const bars = [
-  { d: 'M4 86 L16 86 L26 66 L14 66 Z', fill: 'var(--color-bronze)', delay: '0ms' },
+  { d: 'M4 86 L16 86 L26 66 L14 66 Z', fill: 'var(--color-blue)', delay: '0ms' },
   { d: 'M22 86 L34 86 L52 50 L40 50 Z', fill: 'var(--color-paper)', delay: '100ms' },
   { d: 'M40 86 L52 86 L78 34 L66 34 Z', fill: 'var(--color-paper)', delay: '200ms' },
   { d: 'M58 86 L70 86 L104 18 L92 18 Z', fill: 'var(--color-paper)', delay: '300ms' },

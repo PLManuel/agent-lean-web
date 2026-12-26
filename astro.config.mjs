@@ -5,21 +5,21 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://plmanuel.dpdns.org',
+  site: 'https://agent-lean.com',
   fonts: [
     {
-      name: 'Montserrat',
-      cssVariable: '--font-montserrat',
+      name: 'Inter',
+      cssVariable: '--font-inter',
       provider: fontProviders.fontsource(),
-      weights: [500, 600, 700],
+      weights: ['100 900'], // variable: one file for every weight,
       styles: ['normal'],
       subsets: ['latin'],
     },
     {
-      name: 'Questrial',
-      cssVariable: '--font-questrial',
+      name: 'Source Serif 4',
+      cssVariable: '--font-source-serif',
       provider: fontProviders.fontsource(),
-      weights: [400],
+      weights: [700],
       styles: ['normal'],
       subsets: ['latin'],
     },

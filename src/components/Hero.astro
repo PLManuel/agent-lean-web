@@ -15,13 +15,17 @@ import WhatsAppButton from './WhatsAppButton.astro';
         <span class="whitespace-nowrap">Automatización ·</span>{' '}
         <span class="whitespace-nowrap">Personas</span>
       </p>
-      <h1 class="max-w-[16ch]">Que tu empresa avance sin que todo pase por ti.</h1>
+      <!-- Two lines, the second one indented, from xl (guia-estilo.html); smaller screens wrap freely. -->
+      <h1 class="max-w-[16ch] xl:max-w-none xl:text-[3.375rem] xl:whitespace-nowrap">
+        Que tu empresa avance{' '}
+        <span class="xl:block xl:pl-12">sin que todo pase por ti.</span>
+      </h1>
       <p class="mt-4 max-w-xl text-lg text-on-dark md:mt-6 md:text-xl">
         Ordenamos tu operación, automatizamos lo repetitivo con inteligencia artificial y entrenamos a tu equipo
         para sostenerlo.
       </p>
       <div class="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4 md:mt-10">
-        <WhatsAppButton source="hero" variant="light" primary>Agenda tu diagnóstico</WhatsAppButton>
+        <WhatsAppButton source="hero" primary>Agenda tu diagnóstico</WhatsAppButton>
         <a
           href="#metodo"
           class="group inline-flex items-baseline gap-2 font-heading font-medium text-paper"

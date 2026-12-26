@@ -20,7 +20,7 @@ const copies = marquee ? [false, true] : [false];
 
 <section id="clientes" class="py-section">
   <div class="wrapper">
-    <SectionHeader eyebrow="Clientes" title="Empresas que ya trabajan con nosotros." />
+    <SectionHeader center eyebrow="Clientes" title="Empresas que ya trabajan con nosotros." />
   </div>
   <!-- Strip clipped to page width (72rem): from MARQUEE_FROM clients one copy is wider, so the loop has no gap. -->
   <div class:list={['wrapper mt-10 md:mt-14', marquee && 'group overflow-hidden']}>
@@ -31,14 +31,14 @@ const copies = marquee ? [false, true] : [false];
             class:list={[
               marquee
                 ? ['flex gap-12 pr-12', isCopy && 'motion-reduce:hidden']
-                : 'grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8',
+                : 'flex flex-wrap justify-center gap-10 lg:gap-8',
               // Reduced motion: the strip stops and wraps like the fixed row.
               marquee && 'motion-reduce:flex-wrap',
             ]}
             aria-hidden={isCopy ? 'true' : undefined}
           >
             {clients.map(({ name, industry, Logo }) => (
-              <li class:list={['reveal line-draw pt-6', marquee && 'w-56 shrink-0']}>
+              <li class:list={['reveal line-draw pt-6', marquee ? 'w-56 shrink-0' : 'w-full sm:w-64']}>
                 <div class="flex h-20 items-center text-ink">
                   <Logo class="h-full w-auto max-w-full" aria-hidden="true" />
                 </div>

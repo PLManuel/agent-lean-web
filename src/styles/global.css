@@ -1,21 +1,21 @@
 @import 'tailwindcss';
 
 /*
- * Brand tokens from the brief (§6). Brief names: tinta=ink, papel=paper, bronce=bronze, pizarra=slate,
- * gris claro=light-gray, línea=line, gris sobre oscuro=on-dark.
+ * Brand tokens from guia-estilo.html (navy + one electric blue + white). They replace the brief's §6 palette.
  * Default palette and fonts are cleared so only brand values exist (bg-ink, text-slate, font-heading…).
  * `static` keeps the variables in the output so they can also be used from plain CSS.
  */
 @theme static {
   --color-*: initial;
-  --color-ink: #111111;
-  --color-paper: #faf9f6;
-  --color-bronze: #9a7b3e; /* On paper fails small-text contrast (~3.8:1): strokes, shapes, large text only. */
-  --color-slate: #525250;
-  --color-light-gray: #efefec;
-  --color-line: #c8c8c4;
-  --color-on-dark: #a8a6a0;
-  --color-ink-hover: #2a2a2a;
+  --color-ink: #051c2c;
+  --color-paper: #ffffff;
+  --color-blue: #2251ff; /* 5.7:1 on paper; only ~3:1 on ink: shapes and button fills there, never text. */
+  --color-blue-hover: #1a40cc;
+  --color-slate: #40525e;
+  --color-light-gray: #eef1f4;
+  --color-line: #c5ced8;
+  --color-on-dark: #b4c0ca;
+  --color-ink-hover: #0e2434;
 
   --font-*: initial;
   --text-h1: clamp(2.25rem, 5vw, 4rem);
@@ -44,16 +44,17 @@
 
 /* Font families point at the variables injected by Astro's <Font /> (astro.config.mjs). */
 @theme inline {
-  --font-heading: var(--font-montserrat), system-ui, sans-serif;
-  --font-body: var(--font-questrial), system-ui, sans-serif;
+  --font-display: var(--font-source-serif), Georgia, serif; /* Hero and closing headlines only. */
+  --font-heading: var(--font-inter), system-ui, sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
 }
 
 @layer base {
   html {
-    /* Thin bronze bar on paper (desktop; mobile browsers draw their own). */
+    /* Thin blue bar on paper (desktop; mobile browsers draw their own). */
     scrollbar-width: thin;
-    scrollbar-color: var(--color-bronze) var(--color-paper);
-    /* No grey flash on tap; keyboard focus still shows the bronze ring. */
+    scrollbar-color: var(--color-blue) var(--color-paper);
+    /* No grey flash on tap; keyboard focus still shows the blue ring. */
     -webkit-tap-highlight-color: transparent;
     @media (prefers-reduced-motion: no-preference) {
       scroll-behavior: smooth;
@@ -66,19 +67,19 @@
   h1, h2, h3 {
     @apply font-heading font-semibold leading-tight text-balance;
   }
-  h1 { @apply text-h1 font-bold tracking-tight; }
-  h2 { @apply text-h2; }
+  h1 { @apply text-h1 font-display font-bold leading-none; }
+  h2 { @apply text-h2 font-light; }
   p { @apply text-pretty; }
   /* Keep anchor targets clear of the sticky header. */
   [id] { scroll-margin-top: 5rem; }
-  /* Brand selection; ink on bronze ≈4.6:1, readable on any section background. */
+  /* Brand selection. The blue closing section overrides it. */
   ::selection {
-    background-color: var(--color-bronze);
-    color: var(--color-ink);
+    background-color: var(--color-blue);
+    color: var(--color-paper);
   }
-  /* Bronze ring: ≥3:1 on paper, light gray and ink, so focus is visible on every background. */
+  /* Blue ring: ≥3:1 on paper, light gray and ink. On blue, the light button uses a paper ring. */
   :focus-visible {
-    outline: 2px solid var(--color-bronze);
+    outline: 2px solid var(--color-blue);
     outline-offset: 3px;
   }
   @media (prefers-reduced-motion: reduce) {
@@ -124,11 +125,11 @@
 }
 
 /*
- * Sticky header: its bottom line and a soft shadow fade in over the first scroll (CSS scroll timeline).
+ * Sticky header: its bottom line fades in over the first scroll (CSS scroll timeline).
  * Without support the line is always there.
  */
 @keyframes header-scrolled {
-  to { border-color: var(--color-line); box-shadow: 0 1px 12px rgb(17 17 17 / 0.06); }
+  to { border-color: var(--color-line); }
 }
 @utility header-scrolled {
   border-bottom: 1px solid var(--color-line);
@@ -142,7 +143,7 @@
   }
 }
 
-/* Reading progress: bronze line under the header that fills with the page scroll. Hidden without support. */
+/* Reading progress: blue line under the header that fills with the page scroll. Hidden without support. */
 @keyframes reading-progress {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
@@ -209,7 +210,7 @@
   --line-c: var(--color-ink);
 }
 
-/* Slanted bronze bar of section titles rises from its base, echoing the hero mark. */
+/* Slanted blue bar of section titles rises from its base, echoing the hero mark. */
 @keyframes bar-rise {
   from { scale: 1 0; }
 }
