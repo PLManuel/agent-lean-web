@@ -13,7 +13,7 @@ const steps = [
 <section id="contacto" class="bg-blue py-section text-paper selection:bg-ink">
   <div class="wrapper grid gap-12 md:grid-cols-2 md:gap-16">
     <div class="reveal">
-      <h2 class="max-w-[20ch] font-display text-h1 leading-none font-bold">Cuéntanos qué no puede avanzar sin ti.</h2>
+      <h2 class="max-w-[20ch] font-display text-h1 leading-[1.08] font-normal tracking-[-0.018em]">Cuéntanos qué no puede avanzar sin ti.</h2>
       <p class="mt-4 text-lg md:mt-6 md:text-xl">Conversemos y vemos por dónde empezar.</p>
       <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 md:mt-10">
         <WhatsAppButton source="closing" variant="light" primary>Escríbenos por WhatsApp</WhatsAppButton>
@@ -24,7 +24,7 @@ const steps = [
       {
         steps.map((step, i) => (
           <li class="flex gap-5 border-b border-paper/40 py-5">
-            <span class="font-display text-4xl leading-none font-bold" aria-hidden="true">{i + 1}</span>
+            <span class="font-display text-4xl leading-none" aria-hidden="true">{i + 1}</span>
             <div>
               <h3 class="text-xl">{step.title}</h3>
               <p class="mt-1">{step.text}</p>

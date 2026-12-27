@@ -18,10 +18,12 @@ export default defineConfig({
     {
       name: 'Source Serif 4',
       cssVariable: '--font-source-serif',
-      provider: fontProviders.fontsource(),
-      weights: [700],
+      // Google (downloaded at build, self-hosted) because Fontsource can't pin opsz: 60 is the fine display cut.
+      provider: fontProviders.google(),
+      weights: [400],
       styles: ['normal'],
       subsets: ['latin'],
+      options: { experimental: { variableAxis: { opsz: ['60'] } } },
     },
   ],
 

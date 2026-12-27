@@ -67,7 +67,7 @@
   h1, h2, h3 {
     @apply font-heading font-semibold leading-tight text-balance;
   }
-  h1 { @apply text-h1 font-display font-bold leading-none; }
+  h1 { @apply text-h1 font-display font-normal leading-[1.08] tracking-[-0.018em]; }
   h2 { @apply text-h2 font-light; }
   p { @apply text-pretty; }
   /* Keep anchor targets clear of the sticky header. */
