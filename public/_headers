@@ -1,7 +1,11 @@
 # Cloudflare static asset headers (copied to dist/ on build).
+# CSP: a new external service must be allowed here.
 /*
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloud.umami.is https://gateway.umami.is; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
 
 # Hashed build files (CSS, JS, fonts) never change: cache for a year.
 /_astro/*

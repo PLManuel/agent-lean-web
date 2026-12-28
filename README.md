@@ -71,7 +71,7 @@ Texto de la noticia.
 
 Cada push a `main` se publica automáticamente con Cloudflare Workers Builds. `PUBLIC_UMAMI_ID` está configurada allí como variable de build: un despliegue manual sin ella deja el sitio sin analítica.
 
-El `name` de `wrangler.jsonc` debe coincidir con el nombre del Worker en Cloudflare.
+El `name` de `wrangler.jsonc` debe coincidir con el nombre del Worker en Cloudflare. El dominio también se define en ese archivo.
 
 ## Derechos
 

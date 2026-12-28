@@ -29,5 +29,7 @@ export default defineConfig({
 
   vite: {
     plugins: [tailwindcss()],
+    // Keep scripts out of the HTML: the CSP in public/_headers blocks inline ones.
+    build: { assetsInlineLimit: 0 },
   },
 });
