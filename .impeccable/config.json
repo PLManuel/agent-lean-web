@@ -20,6 +20,24 @@
         ],
         "createdAt": "2026-12-29T16:20:24.994Z",
         "reason": "Claude: checked in exported PDF; bands and panels are inset via --mx/--my and SVG viewBox"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "docs/brochure/brochure-v3.html"
+        ],
+        "createdAt": "2026-12-29T16:55:00.853Z",
+        "reason": "Claude: archived copy of the A4 print brochure; same false positives as brochure.html (SVG units are mm, panels inset via --mx/--my)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/brochure/brochure-v3.html"
+        ],
+        "createdAt": "2026-12-29T16:55:00.934Z",
+        "reason": "Claude: archived copy of the A4 print brochure; same false positives as brochure.html (SVG units are mm, panels inset via --mx/--my)"
       }
     ]
   }
