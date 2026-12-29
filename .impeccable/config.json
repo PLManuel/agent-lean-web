@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "docs/brochure/brochure.html"
+        ],
+        "createdAt": "2026-12-29T16:20:24.924Z",
+        "reason": "Claude: A4 print document; SVG units are mm (3.9px = 11pt), smallest text is 8.5pt labels"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/brochure/brochure.html"
+        ],
+        "createdAt": "2026-12-29T16:20:24.994Z",
+        "reason": "Claude: checked in exported PDF; bands and panels are inset via --mx/--my and SVG viewBox"
+      }
+    ]
+  }
+}
