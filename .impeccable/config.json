@@ -38,6 +38,24 @@
         ],
         "createdAt": "2026-12-29T16:55:00.934Z",
         "reason": "Claude: archived copy of the A4 print brochure; same false positives as brochure.html (SVG units are mm, panels inset via --mx/--my)"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "docs/brochure/brochure-v4.html"
+        ],
+        "createdAt": "2026-12-29T17:12:12.909Z",
+        "reason": "Claude: archived copy of the A4 print brochure; same false positives as brochure-v3.html"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/brochure/brochure-v4.html"
+        ],
+        "createdAt": "2026-12-29T17:12:12.987Z",
+        "reason": "Claude: archived copy of the A4 print brochure; same false positives as brochure-v3.html"
       }
     ]
   }
